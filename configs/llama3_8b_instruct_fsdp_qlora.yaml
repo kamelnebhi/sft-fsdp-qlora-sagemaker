@@ -1,0 +1,37 @@
+# TRL / TrainingArguments config for sagemaker/scripts/run_fsdp_qlora.py.
+# Uploaded to S3 by sagemaker/launch_training.py and mounted at /opt/ml/input/data/config/.
+# For Llama 3 70B: model_id "meta-llama/Meta-Llama-3-70B-Instruct", num_train_epochs: 2,
+# and launch on ml.p4d.24xlarge (8x A100 40 GB) or ml.g5.48xlarge.
+
+# Script parameters
+model_id: "meta-llama/Meta-Llama-3-8B-Instruct"  # Hugging Face model id (gated)
+max_seq_length: 512                                # max sequence length for packing
+# SageMaker channel paths
+train_dataset_path: "/opt/ml/input/data/train/"
+test_dataset_path: "/opt/ml/input/data/test/"
+output_dir: "/tmp/llama3"                          # adapter checkpoints (merged model goes to /opt/ml/model)
+
+# Training parameters
+report_to: "tensorboard"
+learning_rate: 0.0002                              # 2e-4
+lr_scheduler_type: "constant"
+num_train_epochs: 3
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2
+optim: adamw_torch
+logging_steps: 10
+save_strategy: epoch
+evaluation_strategy: epoch
+max_grad_norm: 0.3
+warmup_ratio: 0.03
+bf16: true
+tf32: true
+gradient_checkpointing: true
+
+# FSDP parameters: https://huggingface.co/docs/transformers/main/en/fsdp
+fsdp: "full_shard auto_wrap offload"               # drop "offload" if GPU memory allows
+fsdp_config:
+  backward_prefetch: "backward_pre"
+  forward_prefetch: "false"
+  use_orig_params: "false"

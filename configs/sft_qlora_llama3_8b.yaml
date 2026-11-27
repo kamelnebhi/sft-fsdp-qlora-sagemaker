@@ -1,0 +1,34 @@
+# Single-GPU QLoRA SFT recipe (tested configuration target: 1x 24 GB GPU, e.g. A10G / L4 / RTX 4090).
+
+model:
+  model_id: meta-llama/Llama-3.1-8B-Instruct   # gated: accept the licence on the Hub and set HF_TOKEN
+  max_seq_length: 2048
+
+data:
+  dataset_id: HuggingFaceH4/no_robots          # any dataset with a "messages" column works
+  train_split: train
+  test_split: test
+  max_train_samples: null                      # e.g. 1000 for a smoke test
+  max_test_samples: 200
+
+lora:
+  r: 64
+  alpha: 16
+  dropout: 0.1
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+training:                                      # passed verbatim to trl.SFTConfig
+  output_dir: model_saved/llama3.1-8b-sft-qlora
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 64
+  gradient_checkpointing: true
+  learning_rate: 2.0e-5
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  bf16: true
+  logging_steps: 5
+  eval_strategy: epoch
+  save_strategy: "no"
+  seed: 42

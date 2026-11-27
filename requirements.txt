@@ -1,0 +1,17 @@
+# Local single-GPU QLoRA recipe + SageMaker launcher (client side).
+# The SageMaker training container has its own pins in sagemaker/scripts/requirements.txt.
+torch>=2.1
+transformers==4.45.2
+datasets>=2.20,<4
+accelerate>=0.34,<1.1
+peft==0.13.2
+trl==0.11.4
+bitsandbytes>=0.43.1
+pyyaml>=6.0
+huggingface_hub>=0.24
+pandas>=2.0
+sagemaker>=2.229.0
+boto3>=1.34
+s3fs>=2023.6
+scikit-learn>=1.3
+rich>=13.0              # imported by trl's SFTTrainer but not declared as a dependency in trl 0.11
