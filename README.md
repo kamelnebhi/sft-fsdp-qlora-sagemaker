@@ -86,6 +86,8 @@ torchrun --nproc_per_node=4 sagemaker/scripts/run_fsdp_qlora.py --config <local-
 
 ## Expected results
 
+> **Status:** experiments in progress. The results table below will be filled with measured numbers (no estimates).
+
 Training logs train/eval loss (`trainer_state.json`, TensorBoard, or W&B when `WANDB_PROJECT` is set).
 
 Target hardware for each configuration:
@@ -96,12 +98,12 @@ Target hardware for each configuration:
 | FSDP QLoRA | Llama 3 8B | `ml.g5.12xlarge` (4x A10G 24 GB), with CPU offload |
 | FSDP QLoRA | Llama 3 70B | `ml.p4d.24xlarge` (8x A100 40 GB), with CPU offload |
 
-Results to fill in after a run:
+Results:
 
 | Run | Dataset | Eval loss | Notes |
 |---|---|---|---|
-| Local QLoRA, 1 epoch | no_robots | _TBD after your run_ | |
-| Local QLoRA, 1 epoch | ELLIPSE grammar | _TBD_ | also report exact-score accuracy / QWK on `test.jsonl` |
+| Local QLoRA, 1 epoch | no_robots | _TBD_ | |
+| Local QLoRA, 1 epoch | ELLIPSE grammar | _TBD_ | exact-score accuracy / QWK on `test.jsonl` will also be reported |
 
 ## Credits
 
